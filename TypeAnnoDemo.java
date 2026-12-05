@@ -3,6 +3,26 @@ import java.lang.annotation.*;
 import java.lang.reflect.*;
 
 class TypeAnnoDemo<@What(description = "Обобщенный тип данных") T> {
+
+	public @Unique TypeAnnoDemo() {}
+
+	@TypeAnno String str;
+
+	@EmptyOK String test;
+
+	public int f(@TypeAnno TypeAnnoDemo<T> this, int x) {
+		return 10;
+	}
+
+	public @TypeAnno Integer f2(int j, int k) {
+		return j + k;
+	}
+
+	public @Recommended Integer f3(String str) {
+		return str.length() / 2;
+	}
+
+	// TODO
 	
 	public static void main(String[] args) {
 		// TODO
