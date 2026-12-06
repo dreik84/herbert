@@ -22,12 +22,32 @@ class TypeAnnoDemo<@What(description = "Обобщенный тип данных
 		return str.length() / 2;
 	}
 
-	// TODO
+	public void f4() throws @TypeAnno NullPointerException {}
+
+	String @MaxLen(10) [] @NotZeroLen [] w;
+
+	@TypeAnno Integer[] vec;
+
+	public static void myMeth(int i) {
+		
+		TypeAnnoDemo<@TypeAnno Integer> ob = 
+			new TypeAnnoDemo<@TypeAnno Integer>();
+
+		@Unique TypeAnnoDemo<Integer> ob2 = 
+			new @Unique TypeAnnoDemo<Integer>();
+
+		Object x = Integer.valueOf(10);
+		Integer y;
+
+		y = (@TypeAnno Integer) x;
+	}
 	
 	public static void main(String[] args) {
-		// TODO
+		myMeth(10);
 	}
 }
+
+class SomeClass extends @TypeAnno TypeAnnoDemo<Boolean> {}
 
 @Target(ElementType.TYPE_USE)
 @interface TypeAnno {}
