@@ -14,9 +14,12 @@ class RepeatAnno {
 		try {
 			Class<?> c = ob.getClass();
 			Method m = c.getMethod("myMeth", String.class, int.class);
-			Annotation anno = m.getAnnotation(MyRepeatedAnnos.class);
+			
+			//Annotation anno = m.getAnnotation(MyRepeatedAnnos.class);
+			Annotation[] annos = m.getAnnotationsByType(MyAnno.class);
 
-			System.out.println(anno);
+			for(Annotation a : annos)
+				System.out.println(a);
 
 		} catch(NoSuchMethodException e) {
 			System.out.println("Method not found");
